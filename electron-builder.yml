@@ -1,0 +1,26 @@
+appId: com.cloaked.desktop
+productName: Cloaked Desktop
+directories:
+  output: release
+files:
+  - dist/**
+  - dist-electron/**
+  - dist-mcp/**
+  - assets/**
+  - package.json
+  # Everything is bundled by Vite and esbuild.
+  - '!node_modules/**'
+# MCP clients launch the server with their own Node, which cannot read inside app.asar.
+asarUnpack:
+  - dist-mcp/**
+mac:
+  category: public.app-category.utilities
+  target:
+    - dmg
+win:
+  target:
+    - nsis
+linux:
+  category: Utility
+  target:
+    - AppImage
